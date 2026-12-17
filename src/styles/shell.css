@@ -1,0 +1,194 @@
+/* ------------------------------------------------------------------ *
+ *  App frame, bottom navigation, toasts
+ * ------------------------------------------------------------------ */
+
+#root {
+  min-height: 100dvh;
+}
+
+.app-frame {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  background: var(--bg);
+  overflow-x: clip;
+  transition: background-color 0.3s ease;
+}
+
+@media (min-width: 600px) {
+  .app-frame {
+    box-shadow: 0 0 0 1px var(--line), 0 50px 130px -50px rgba(40, 18, 6, 0.6);
+  }
+}
+
+.app-main {
+  min-height: 100dvh;
+}
+
+.app-main--feed {
+  height: calc(100dvh - var(--nav-total));
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* ——— Bottom navigation ——— */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  width: 100%;
+  max-width: 480px;
+  padding-bottom: var(--safe-bottom);
+  background: var(--glass-strong);
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -12px 34px -24px rgba(40, 20, 8, 0.45);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+}
+
+.bottom-nav__inner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: stretch;
+  height: var(--nav-h);
+  padding: 0 6px;
+}
+
+.nav-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding-top: 4px;
+  color: var(--ink-mute);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  transition: color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-tab__icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 28px;
+  border-radius: var(--radius-pill);
+  transition: background 0.25s var(--ease), color 0.2s ease, transform 0.25s var(--ease-spring);
+}
+
+.nav-tab:hover {
+  color: var(--ink-soft);
+}
+
+.nav-tab:active .nav-tab__icon {
+  transform: scale(0.9);
+}
+
+.nav-tab.is-active {
+  color: var(--accent);
+}
+
+.nav-tab.is-active .nav-tab__icon {
+  background: var(--accent-soft);
+}
+
+/* Raised Share button */
+
+.nav-tab--primary {
+  justify-content: flex-start;
+  gap: 2px;
+  padding-top: 6px;
+  color: var(--ink-soft);
+}
+
+.nav-tab__fab {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin-top: -24px;
+  border-radius: 50%;
+  color: #fff;
+  background: linear-gradient(140deg, #ff9a66 0%, var(--accent) 52%, #c9451f 100%);
+  box-shadow: 0 12px 24px -10px rgba(228, 87, 46, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.32);
+  transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease;
+}
+
+.nav-tab--primary:hover {
+  color: var(--ink);
+}
+
+.nav-tab--primary:hover .nav-tab__fab {
+  transform: translateY(-2px) rotate(90deg);
+}
+
+.nav-tab--primary:active .nav-tab__fab {
+  transform: scale(0.92);
+}
+
+.nav-tab--primary .nav-tab__label {
+  margin-top: 3px;
+  font-size: 10.5px;
+}
+
+.nav-tab--primary.is-active .nav-tab__fab {
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 14px 26px -10px rgba(228, 87, 46, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.32);
+}
+
+/* ——— Toasts ——— */
+
+.toast-host {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--nav-total) + 14px);
+  transform: translateX(-50%);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(100% - 32px, 448px);
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 11px 16px;
+  border-radius: var(--radius-pill);
+  background: #2a1a11;
+  color: #fff6ec;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  animation: toastIn 0.35s var(--ease-spring) both;
+}
+
+.toast svg {
+  flex-shrink: 0;
+  color: #ffc873;
+}
+
+[data-theme="dark"] .toast {
+  background: #fff3e4;
+  color: #2a1a11;
+  border-color: transparent;
+}
+
+[data-theme="dark"] .toast svg {
+  color: #d9582f;
+}
